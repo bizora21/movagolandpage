@@ -4,6 +4,7 @@
  *
  *   APPWRITE_API_KEY=... node scripts/publish-articles.js          (publica)
  *   node scripts/publish-articles.js --dry                         (só valida, não escreve)
+ *   node scripts/publish-articles.js articles-2026-11.json         (publica outro lote)
  */
 const fs = require('fs');
 const path = require('path');
@@ -14,8 +15,10 @@ const DB_ID = '695697ce000769bc5746';
 const COLLECTION = 'blog_posts';
 const SITE = 'https://movagomz.com';
 const dry = process.argv.includes('--dry');
+// Manifesto opcional (ex.: articles-2026-11.json); por omissão, articles.json
+const manifest = process.argv.slice(2).find((a) => a.endsWith('.json')) || 'articles.json';
 
-const articles = JSON.parse(fs.readFileSync(path.join(DIR, 'articles.json'), 'utf8'));
+const articles = JSON.parse(fs.readFileSync(path.join(DIR, manifest), 'utf8'));
 
 function build(a) {
   const content = fs.readFileSync(path.join(DIR, `${a.slug}.html`), 'utf8').trim();
