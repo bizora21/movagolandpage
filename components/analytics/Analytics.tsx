@@ -19,6 +19,7 @@ import {
  * regista os cliques de conversão por delegação de eventos:
  *   - qualquer link para "#pedir-demonstracao*"  -> DemoClick
  *   - links wa.me com data-track="whatsapp"      -> Contact
+ *   - links com data-track="whatsapp-channel"    -> JoinChannel
  */
 export function Analytics() {
   const [consent, setConsentState] = useState<Consent | null>(null);
@@ -42,7 +43,9 @@ export function Analytics() {
       const href = link.getAttribute('href') ?? '';
       const tracked = link.getAttribute('data-track');
 
-      if (tracked === 'whatsapp') {
+      if (tracked === 'whatsapp-channel') {
+        trackEvent('JoinChannel', { link_location: link.getAttribute('data-location') ?? undefined });
+      } else if (tracked === 'whatsapp') {
         trackEvent('Contact', { method: 'whatsapp', link_location: link.getAttribute('data-location') ?? undefined });
       } else if (tracked === 'demo' || href.includes('#pedir-demonstracao')) {
         trackEvent('DemoClick', { link_location: link.getAttribute('data-location') ?? undefined });

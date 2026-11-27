@@ -8,6 +8,7 @@ import { processBlogContent } from '@/lib/blog-content';
 import { sanitizeBlogHtml } from '@/lib/html-sanitizer';
 import { BlogPostingSchema, BreadcrumbSchema } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/constants';
+import { WhatsAppChannelCta } from '@/components/blog/WhatsAppChannelCta';
 import './blog.css';
 
 /**
@@ -212,6 +213,9 @@ export default async function BlogPostPage({ params }: Props) {
             __html: sanitizeBlogHtml(processBlogContent(post.content).html)
           }}
         />
+
+        {/* Canal do WhatsApp */}
+        <WhatsAppChannelCta location="blog-artigo-fim" />
 
         {/* Voltar ao blog */}
         <div className="mt-16 pt-8 border-t border-slate-700/50">

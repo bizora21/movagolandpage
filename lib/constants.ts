@@ -13,6 +13,9 @@ export const CONTACT_INFO = {
 // Portal público de rastreio de encomendas (projecto separado, subdomínio próprio)
 export const RASTREIO_URL = 'https://rastreio.movagomz.com';
 
+// Canal oficial da MOVAGO no WhatsApp (novidades, dicas e artigos)
+export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Va8IK6u3bbVDFcPluH2f';
+
 // App QR Code (for app download)
 export const APP_QR_CODE = '/images/app-qr-code.png';
 

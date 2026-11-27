@@ -48,9 +48,10 @@ export function setConsent(value: Consent): void {
 //   Lead      -> envio do formulário com sucesso (disparado em /logistica/obrigado/)
 //   Contact   -> clique no botão de WhatsApp
 //   DemoClick -> clique em "Pedir demonstração"
+//   JoinChannel -> clique em "Seguir o canal" do WhatsApp (nos artigos do blog)
 // ---------------------------------------------------------------------------
 
-export type ConversionEvent = 'Lead' | 'Contact' | 'DemoClick';
+export type ConversionEvent = 'Lead' | 'Contact' | 'DemoClick' | 'JoinChannel';
 
 declare global {
   interface Window {
@@ -63,7 +64,7 @@ declare global {
 function send(name: ConversionEvent, params: Record<string, unknown>): boolean {
   let sent = false;
   if (GA4_ENABLED && typeof window.gtag === 'function') {
-    const ga4Name = { Lead: 'generate_lead', Contact: 'contact', DemoClick: 'demo_click' }[name];
+    const ga4Name = { Lead: 'generate_lead', Contact: 'contact', DemoClick: 'demo_click', JoinChannel: 'join_whatsapp_channel' }[name];
     window.gtag('event', ga4Name, params);
     sent = true;
   }
@@ -71,7 +72,7 @@ function send(name: ConversionEvent, params: Record<string, unknown>): boolean {
     // event_id segue como eventID (a Meta usa-o para não contar duas vezes o mesmo evento)
     const { event_id: eventId, ...metaParams } = params;
     const options = eventId ? { eventID: String(eventId) } : undefined;
-    if (name === 'DemoClick') window.fbq('trackCustom', 'DemoClick', metaParams, options);
+    if (name === 'DemoClick' || name === 'JoinChannel') window.fbq('trackCustom', name, metaParams, options);
     else window.fbq('track', name, metaParams, options);
     sent = true;
   }
