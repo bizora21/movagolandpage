@@ -1,6 +1,6 @@
 import { WHATSAPP_CHANNEL_URL } from '@/lib/constants';
 
-/** Convite para seguir o canal da MOVAGO no WhatsApp, mostrado nos artigos do blog. */
+/** Convite para seguir o canal da MOVAGO no WhatsApp, mostrado nos artigos do blog e na página inicial. */
 export function WhatsAppChannelCta({ location }: { location: string }) {
   return (
     <aside className="my-12 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">

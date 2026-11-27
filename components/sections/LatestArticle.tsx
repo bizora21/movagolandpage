@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getPublishedPosts, normalizeSlugForPath } from '@/lib/appwrite';
 import { formatDate } from '@/lib/utils';
+import { WhatsAppChannelCta } from '@/components/blog/WhatsAppChannelCta';
 
 export async function LatestArticle() {
   const posts = await getPublishedPosts();
@@ -100,6 +101,11 @@ export async function LatestArticle() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
+        </div>
+
+        {/* Canal do WhatsApp */}
+        <div className="max-w-4xl mx-auto">
+          <WhatsAppChannelCta location="inicio" />
         </div>
       </div>
     </section>
