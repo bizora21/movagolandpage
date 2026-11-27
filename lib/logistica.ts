@@ -126,7 +126,7 @@ export const LOGISTICS_FEATURES: LogisticsFeature[] = [
     icon: 'shield',
     title: 'Privacidade para o cliente',
     description:
-      'A página pública mostra só o essencial: estado e percurso. Nunca expõe telefones, valores ou fotografias.',
+      'A página pública mostra só o essencial: estado, percurso e a foto da receção. Nunca expõe telefones, valores nem a foto da entrega.',
   },
 ];
 
@@ -303,7 +303,7 @@ export const TRACKING_FAQ: FaqEntry[] = [
   {
     question: 'Que informação é mostrada na página pública?',
     answer:
-      'Apenas o estado da encomenda e por onde já passou. Por privacidade, nunca são mostrados telefones, valores ou fotografias.',
+      'O estado da encomenda, por onde já passou, o remetente, o destinatário com o nome parcialmente escondido e, quando existe, a foto da encomenda na receção. Por privacidade, nunca são mostrados telefones, valores, peso nem a foto da entrega.',
   },
   {
     question: 'O que acontece se a encomenda sofrer atraso, dano ou extravio?',

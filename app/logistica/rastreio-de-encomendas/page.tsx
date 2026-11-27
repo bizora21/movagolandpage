@@ -15,9 +15,9 @@ import {
 const PATH = '/logistica/rastreio-de-encomendas/';
 
 export const metadata: Metadata = {
-  title: 'Rastrear Encomenda em Moçambique: Veja Onde Está',
+  title: 'Rastrear Encomenda em Moçambique – Grátis',
   description:
-    'Quer localizar a sua encomenda? Escreva o código do talão e veja já o estado e o percurso até à entrega. Grátis, sem criar conta.',
+    'Escreva o código do talão e veja em segundos onde está a sua encomenda em Moçambique: recebida, em trânsito, pode levantar ou entregue. Grátis, sem criar conta.',
   alternates: { canonical: `${SITE_URL}${PATH}` },
   openGraph: {
     title: 'Rastreio de Encomendas em Moçambique | MOVAGO',
@@ -144,9 +144,10 @@ export default function RastreioPage() {
                 A sua privacidade em primeiro lugar
               </h2>
               <p className="text-lg text-slate-400 leading-relaxed">
-                A página pública mostra apenas o essencial, o estado e o percurso. Nunca são mostrados telefones,
-                valores ou fotografias. Remetente e destinatário podem ainda receber avisos por WhatsApp ou SMS
-                da estação, ao longo do percurso.
+                A página pública mostra apenas o essencial: o estado, o percurso, o remetente, o destinatário com o
+                nome parcialmente escondido e, quando existe, a foto da encomenda na receção. Nunca são mostrados
+                telefones, valores, peso nem a foto da entrega. Remetente e destinatário podem ainda receber avisos
+                por WhatsApp ou SMS da estação, ao longo do percurso.
               </p>
             </div>
           </div>
