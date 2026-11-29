@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /reset-password
+# /reset-password fica de fora de proposito: a pagina tem noindex e o Google so o
+# le se a puder abrir. Voltar a bloquear quando os URLs sairem do indice.
 
 Sitemap: https://movagomz.com/sitemap.xml
