@@ -4,7 +4,14 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-# /reset-password fica de fora de proposito: a pagina tem noindex e o Google so o
-# le se a puder abrir. Voltar a bloquear quando os URLs sairem do indice.
+# /pagar recebe telefone e referencia na query: bloqueada aqui e com noindex
+# (X-Robots-Tag no _headers).
+Disallow: /pagar
+
+# /reset-password/ fica de fora DE PROPOSITO, por agora. Tem noindex (meta e
+# X-Robots-Tag no _headers), e o Google so le esse noindex se puder abrir a
+# pagina. Bloqueada, os URLs antigos com userId/secret ficavam no indice.
+# REPOR `Disallow: /reset-password` quando o Search Console mostrar que esses
+# URLs ja sairam do indice.
 
 Sitemap: https://movagomz.com/sitemap.xml

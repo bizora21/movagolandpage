@@ -2,10 +2,10 @@
 
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Play, Apple } from 'lucide-react';
+import { Play, Apple, PackageSearch } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { APP_STORES } from '@/lib/constants';
+import { APP_STORES, RASTREIO_URL } from '@/lib/constants';
 
 export function Hero() {
   return (
@@ -54,17 +54,39 @@ export function Hero() {
               <Play size={16} className="sm:w-4" />
               Google Play
             </Button>
-            <Button 
-              variant="outline" 
-              size="md" 
-              href="https://apps.apple.com/app/movago"
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* iOS ainda não existe: igual à secção de download mais abaixo,
+                "Em breve" e sem ligação (o link antigo levava a uma página
+                inexistente na App Store). */}
+            <Button
+              variant="outline"
+              size="md"
+              disabled
+              aria-label="App Store - Em breve"
               className="w-full sm:w-auto justify-center text-xs sm:text-sm relative z-10"
             >
               <Apple size={16} className="sm:w-4" />
-              App Store
+              App Store · Em breve
             </Button>
+          </div>
+
+          {/* Logística na primeira dobra: quem procura uma encomenda vai
+              directo ao portal; agências e transportadoras à página delas. */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 relative z-10">
+            <Button
+              variant="secondary"
+              size="md"
+              href={RASTREIO_URL}
+              className="w-full sm:w-auto justify-center text-xs sm:text-sm border border-slate-600"
+            >
+              <PackageSearch size={16} className="sm:w-4" />
+              Rastrear encomenda
+            </Button>
+            <Link
+              href="/logistica/transportadoras/"
+              className="text-center sm:text-left text-sm font-semibold text-[#60A5FA] hover:text-white underline underline-offset-4"
+            >
+              Sou agência ou transportadora
+            </Link>
           </div>
 
           {/* Áreas de negócio */}

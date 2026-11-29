@@ -72,6 +72,9 @@ export default function TransportadorasPage() {
                 Software para{' '}
                 <span className="gradient-text">transportadoras e operadores de carga</span>
               </h1>
+              <p className="text-base sm:text-lg font-semibold text-[#60A5FA] mb-4">
+                Para agências de envio, estações e transportadoras.
+              </p>
               <p className="text-lg sm:text-xl text-slate-400 leading-relaxed mb-10">
                 Saiba sempre onde está cada encomenda e quem a tem. Registe receção, saída, paragens, chegada e
                 entrega, com prova, mesmo em estações com internet fraca.

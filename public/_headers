@@ -11,5 +11,16 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
+# Paginas que recebem dados na query (userId/secret, telefone, lead_id). Nunca
+# indexar, com ou sem parametros. O cabecalho vale tambem para quem nao executa
+# JavaScript nem le o <meta>; /pagar nem sequer tem o <meta>.
 /reset-password/*
   Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/pagar/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/logistica/obrigado/*
+  X-Robots-Tag: noindex, nofollow
