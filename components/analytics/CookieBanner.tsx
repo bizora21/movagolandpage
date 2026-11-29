@@ -20,11 +20,15 @@ import {
 export function CookieBanner() {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
-  // Nas páginas de anúncios (/lp/...) e na de agradecimento, o aviso é uma barra compacta que não
-  // escurece nem bloqueia a página: ali o visitante veio para deixar um contacto e não pode perder
-  // o formulário de vista.
+  // Nas páginas de anúncios (/lp/...), na de agradecimento e na de rastreio, o aviso é uma barra
+  // compacta que não escurece nem bloqueia a página: ali o visitante veio fazer uma coisa concreta
+  // (deixar um contacto, rastrear uma encomenda) e não pode perder o formulário de vista. Na de
+  // rastreio, que recebe o tráfego do Google, a folha grande tapava o campo do código no telemóvel.
   const pathname = usePathname() ?? '';
-  const compact = pathname.startsWith('/lp/') || pathname.startsWith('/logistica/obrigado');
+  const compact =
+    pathname.startsWith('/lp/') ||
+    pathname.startsWith('/logistica/obrigado') ||
+    pathname.startsWith('/logistica/rastreio-de-encomendas');
 
   useEffect(() => {
     if (!TRACKING_ENABLED) return;
