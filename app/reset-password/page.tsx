@@ -1,12 +1,34 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
 
 function ResetPasswordContent() {
-  const params    = useSearchParams();
-  const userId    = params.get('userId') ?? '';
-  const secret    = params.get('secret') ?? '';
+  // O token vem no endereço (?userId=…&secret=…). Lê-se UMA vez, passa para o
+  // estado e sai do endereço de imediato (history.replaceState), para não ficar
+  // no histórico do browser, em favoritos, em capturas de ecrã nem em logs.
+  // Consequência assumida: recarregar a página já não traz o token, e a pessoa
+  // tem de pedir um link novo.
+  const [userId,   setUserId]   = useState('');
+  const [secret,   setSecret]   = useState('');
+  const [lido,     setLido]     = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const u = params.get('userId');
+    const s = params.get('secret');
+    // Só substitui quando há token: o React em modo de desenvolvimento corre
+    // este efeito duas vezes, e a segunda já encontraria o endereço limpo.
+    if (u && s) {
+      setUserId(u);
+      setSecret(s);
+    }
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    setLido(true);
+  }, []);
+
+  const semLink = lido && (!userId || !secret);
 
   const [password,  setPassword]  = useState('');
   const [confirm,   setConfirm]   = useState('');
@@ -28,7 +50,7 @@ function ResetPasswordContent() {
     if (err) { setMessage(err); setStatus('error'); return; }
 
     if (!userId || !secret) {
-      setMessage('Link inválido ou expirado. Solicita um novo email de recuperação.');
+      setMessage('Link inválido ou expirado. Peça um novo email de recuperação na app MOVAGO.');
       setStatus('error');
       return;
     }
@@ -107,8 +129,24 @@ function ResetPasswordContent() {
           </div>
         )}
 
+        {/* Sem token no endereço: link já usado, página recarregada ou aberta à mão */}
+        {status !== 'success' && semLink && (
+          <div style={{
+            background: '#7F1D1D', border: '1px solid #EF4444',
+            borderRadius: '12px', padding: '20px', textAlign: 'center',
+          }}>
+            <p style={{ color: '#F9FAFB', fontWeight: '600', margin: '0 0 8px' }}>
+              Este link já não é válido
+            </p>
+            <p style={{ color: '#FCA5A5', fontSize: '13px', margin: 0 }}>
+              Por segurança, o link de recuperação só funciona uma vez e expira ao fim de 1 hora.
+              Se recarregou a página ou o link já foi aberto, peça um novo email de recuperação na app MOVAGO.
+            </p>
+          </div>
+        )}
+
         {/* Formulário */}
-        {status !== 'success' && (
+        {status !== 'success' && lido && !semLink && (
           <>
             {/* Erro */}
             {status === 'error' && (
