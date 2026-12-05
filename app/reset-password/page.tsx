@@ -139,8 +139,8 @@ function ResetPasswordContent() {
               Este link já não é válido
             </p>
             <p style={{ color: '#FCA5A5', fontSize: '13px', margin: 0 }}>
-              Por segurança, o link de recuperação só funciona uma vez e expira ao fim de 1 hora.
-              Se recarregou a página ou o link já foi aberto, peça um novo email de recuperação na app MOVAGO.
+              Por segurança, o link de recuperação expira ao fim de 1 hora.
+              Se recarregou a página ou o link já expirou, peça um novo email de recuperação na app MOVAGO.
             </p>
           </div>
         )}
